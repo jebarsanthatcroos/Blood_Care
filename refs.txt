@@ -1,0 +1,9 @@
+﻿cd91d1f77917408d42f352e0e3b26e968bd868c7	refs/heads/chore/fossa-workflow-fix-20210820
+3185065f4ab2f6df6f2ef41ee013626e1c02a426	refs/heads/cursor/FRB-2073-node-js-eol-warning-clarification-3e37
+1bf29bcf6c8ec04def45b276bcc7b6d67d64f7e3	refs/heads/deprecation-messaging
+59ae05464a8704debd725995eaf1fa249c2ebd10	refs/heads/exit-code-78
+3d8afdc9b6fcd9e1c66d2dce54848b5bca49ea19	refs/heads/github-tools-add-fossa
+e78cd90bccf37f2692fa8421eb2a330f9433d485	refs/heads/github-tools-fix-fossa
+3185065f4ab2f6df6f2ef41ee013626e1c02a426	refs/heads/master
+efd1f53c58337daef63612067f0f9ef459a078a2	refs/heads/node-16
+c35a6c2555cb8f137d69da83f32d0e0f35787fa7	refs/heads/security/enable-docker-eol-action
