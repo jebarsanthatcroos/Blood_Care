@@ -55,4 +55,4 @@ jobs:
 
       - name: Build compose services
         run: |
-          docker compose -f docker-compose.yml build --pull --no-cache server admin-panel donor-portal hospital-portal bloodbank-portal database-seed proxy
+          docker compose -f docker-compose.yml build --pull --no-cache server admin-panel donor-portal hospital-portal bloodbank-portal seed proxy
