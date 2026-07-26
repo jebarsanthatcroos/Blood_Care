@@ -1,0 +1,11 @@
+node_modules
+npm-debug.log
+.DS_Store
+.env
+.env.local
+.env.*
+.git
+.gitignore
+build
+coverage
+*.tgz

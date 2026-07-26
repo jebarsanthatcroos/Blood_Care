@@ -1,0 +1,79 @@
+version: '3.8'
+services:
+  mongo:
+    image: mongo:6
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  server:
+    build: ./server
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/bloodcare
+      - NODE_ENV=development
+    depends_on:
+      - mongo
+
+  seed:
+    build: ./database-seed
+    restart: "no"
+    depends_on:
+      - mongo
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/bloodcare
+    command: ["node","seed.js"]
+
+  admin-panel:
+    build: ./admin-panel
+    ports:
+      - "3000:80"
+    environment:
+      - REACT_APP_API_URL=http://server:5000
+    depends_on:
+      - server
+
+  donor-portal:
+    build: ./donor-portal
+    ports:
+      - "3001:80"
+    environment:
+      - REACT_APP_API_URL=http://server:5000
+    depends_on:
+      - server
+
+  hospital-portal:
+    build: ./hospital-portal
+    ports:
+      - "3002:80"
+    environment:
+      - REACT_APP_API_URL=http://server:5000
+    depends_on:
+      - server
+
+  bloodbank-portal:
+    build: ./bloodbank-portal
+    ports:
+      - "3003:80"
+    environment:
+      - REACT_APP_API_URL=http://server:5000
+    depends_on:
+      - server
+
+  proxy:
+    build: ./nginx-proxy
+    ports:
+      - "80:80"
+    depends_on:
+      - admin-panel
+      - donor-portal
+      - hospital-portal
+      - bloodbank-portal
+      - server
+
+volumes:
+  mongo-data:
