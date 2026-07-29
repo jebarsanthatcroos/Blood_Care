@@ -1,25 +1,22 @@
-// src/utils/firebaseMessaging.js
-// Drop this file into src/utils/ of donor-portal, hospital-portal, and bloodbank-portal.
-// Call requestPushPermission(portal, email, name, bloodGroup) once the user is logged in
-// (bloodGroup is optional — only donors have one).
+
 
 import { initializeApp } from 'firebase/app';
 import { getMessaging, getToken, onMessage } from 'firebase/messaging';
 import axios from 'axios';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDo4P2O-RRFhcN-Q4mrUOV35yrGbmZvFiY",
-  authDomain: "bloodcare-b4c11.firebaseapp.com",
-  projectId: "bloodcare-b4c11",
-  storageBucket: "bloodcare-b4c11.firebasestorage.app",
-  messagingSenderId: "607544741080",
-  appId: "1:607544741080:web:92dffee999759acad49bad",
+  apiKey: Process.env.REACT_APP_FIREBASE_API_KEY ,
+  authDomain: Process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
+  projectId: Process.env.REACT_APP_FIREBASE_PROJECT_ID ,
+  storageBucket: Process.env.REACT_APP_FIREBASE_STORAGE_BUCKET ,
+  messagingSenderId: Process.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID ,
+  appId: Process.env.REACT_APP_FIREBASE_APP_ID ,
 };
 
-const VAPID_KEY = "BKvO5FG93QlYlJrcR_57RNOke36xAydX44xxEVvMQRdLR6F4p3Iclf7nXVlGLlFqxoNSP8QuuXx1J2n5eGhaq8A";
+const VAPID_KEY = Process.env.REACT_APP_FIREBASE_VAPID_KEY ,
 
-// IMPORTANT: change this to match each portal's own API base URL / port.
-const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+
+const API_BASE = process.env.REACT_APP_API_URL;
 
 const firebaseApp = initializeApp(firebaseConfig);
 
@@ -57,7 +54,6 @@ export async function requestPushPermission(portal, ownerEmail, ownerName, blood
       token, portal, ownerEmail, ownerName, bloodGroup,
     });
 
-    // Show a toast/notification while the tab is open and active
     onMessage(messaging, (payload) => {
       const { title, body } = payload.notification || {};
       if (title) {

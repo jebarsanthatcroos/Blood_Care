@@ -4,7 +4,7 @@ import './index.css';
 import App from './App';
 import BloodCareAI from './components/BloodCareAI';
 
-// Dark mode — page load-லயே apply பண்ணு (flicker இல்லாம)
+
 const savedTheme = localStorage.getItem('theme');
 if (savedTheme === 'dark') {
   document.body.classList.add('dark-mode');

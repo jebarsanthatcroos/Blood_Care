@@ -109,7 +109,7 @@ io.on('connection', (socket) => {
 });
 
 const connectDB = async () => {
-  const mongoUri = process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb://localhost:27017/bloodcare';
+  const mongoUri = process.env.MONGODB_URI || process.env.MONGO_URI ;
 
   try {
     await mongoose.connect(mongoUri);
