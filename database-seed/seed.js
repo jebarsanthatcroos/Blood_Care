@@ -2,15 +2,14 @@ const mongoose = require('mongoose');
 const bcrypt   = require('bcryptjs');
 require('dotenv').config();
 
-const mongoUri = process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb+srv://Larksanan:Lack18@project.xsubgkf.mongodb.net/bloodcare?retryWrites=true&w=majority';
+const mongoUri = process.env.MONGODB_URI || process.env.MONGO_URI ;
  console.log( process.env.MONGODB_URI)
  console.log(process.env.MONGO_URI)
 if (!process.env.MONGODB_URI && !process.env.MONGO_URI) {
-  console.warn('⚠️  MONGODB_URI is not set. Falling back to mongodb+srv://Larksanan:Lack18@project.xsubgkf.mongodb.net/bloodcare?retryWrites=true&w=majority');
+  console.warn('MONGODB_URI is not set. Falling back to default local MongoDB URI.');
   console.log(mongoUri)
 }
 
-// ─── Helpers ────────────────────────────────────────────
 const hash  = async (pw) => bcrypt.hash(pw, 12);
 const daysAgo  = (n) => new Date(Date.now() - n * 86400000);
 const daysAhead = (n) => new Date(Date.now() + n * 86400000);
@@ -19,7 +18,7 @@ const pick  = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const BG   = ['A+','A-','B+','B-','AB+','AB-','O+','O-'];
 const DIST = ['Colombo','Gampaha','Kalutara','Kandy','Matale','Galle','Matara','Jaffna','Trincomalee','Kurunegala','Anuradhapura','Badulla','Ratnapura','Kegalle'];
 
-// ─── Schemas (lightweight, just for seeding) ────────────
+
 const userSchema = new mongoose.Schema({
   name:String, email:String, password:String,
   role:{type:String,enum:['admin','donor','hospital','blood_bank']},
@@ -162,7 +161,7 @@ async function seed() {
   });
   console.log('   ✅ jebarsanthatcroos@gmail.com /Dhanushi.16');
 
-  // ── 2. BLOOD BANKS ───────────────────────────────────
+  
   console.log('\n🏦 Creating Blood Banks...');
   const bloodBankData = [
     { name:'National Blood Bank',           license:'NBB/001/2024', district:'Colombo',    address:'Borella, Colombo 8',           phone:'0112345678', email:'info@nbb.lk',         contact:'Dr. Dilrukshi Perera' },
@@ -179,7 +178,7 @@ async function seed() {
     console.log(`   ✅ ${b.name} — ${b.email} / Bank@123`);
   }
 
-  // ── 3. HOSPITALS ─────────────────────────────────────
+
   console.log('\n🏥 Creating Hospitals...');
   const hospitalData = [
     { name:'National Hospital Colombo',      reg:'NH/001/2024',  type:'Government', district:'Colombo', address:'Regent Street, Colombo 8',     phone:'0112345600', email:'info@nationalhospital.lk',  contact:'Dr. Priya Kumara' },
@@ -269,7 +268,6 @@ async function seed() {
   console.log('   ✅ Inventory created:');
   BG.forEach(g => console.log(`      ${g.padEnd(4)} → ${totals[g]} units total`));
 
-  // ── 6. PATIENTS ──────────────────────────────────────
   console.log('\n🛏️  Creating Patients...');
   const patientData = [
     { hosp:0, name:'Kamal Jayasinghe',  age:45, gender:'Male',   diag:'Cardiac Surgery',       blood:'O+',  units:2, ward:'ICU',       tStatus:'pending'   },

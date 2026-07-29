@@ -104,7 +104,7 @@ That's it! 🎉
 ### Admin Panel
 | Email | Password |
 |-------|---------|
-| admin@bloodcare.lk | Admin@123 |
+|  jebarsanthatcroos@gmeil.com| Dhanushi.16|
 
 ### Donor Portal
 | Email | Password | Blood | Donations |
